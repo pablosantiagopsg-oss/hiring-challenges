@@ -37,3 +37,18 @@ variable "owner_group" {
   description = "Example owner group for the domain."
   type        = string
 }
+
+variable "external_ingestion" {
+  description = "Optional feature: ingestion from an approved external database over private connectivity. null(default) -> disabled. Only domains in local.external_ingestion_allowed_domains may set it."
+  type = object({
+    source_name           = string # approved external source name
+    private_endpoint_name = string # name of private endpoint to establish external connection
+    approval_ref          = string # security approval ref
+  })
+  default = null
+
+  validation {
+    condition     = var.external_ingestion == null || can(regex("^[a-z][a-z0-9-]*$", var.external_ingestion.source_name))
+    error_message = "source_name must be lowercase letters, digits or hyphens."
+  }
+}
