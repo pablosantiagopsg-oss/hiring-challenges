@@ -1,0 +1,27 @@
+1) market keeps its original configuration (no external_ingestion)
+{
+  "catalog_name": "market_dev",
+  "data_classification": "internal",
+  "domain": "market",
+  "environment": "dev",
+  "owner_group": "grp-market-data"
+}
+   OK
+2) energy has the feature enabled
+{
+  "catalog_name": "energy_dev",
+  "data_classification": "confidential",
+  "domain": "energy",
+  "environment": "dev",
+  "external_ingestion": {
+    "approval_ref": "TCK-1234",
+    "private_endpoint_name": "pe-energy-dev-external-db",
+    "source_name": "external-db",
+    "target_catalog": "energy_dev"
+  },
+  "owner_group": "grp-energy-data"
+}
+   OK
+3) negative test: market trying to enable the feature must FAIL
+   OK (rejected by guard)
+ALL CHECKS PASSED
